@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why I Stopped Fighting My Type System — COMPILE.</title>
+<meta name="description" content="Three years of treating TypeScript as an obstacle, and what changed once I started treating it as documentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="tabbar-shell">
+  <nav class="tabbar">
+    <div class="logo">&lt;<span>compile</span>/&gt;</div>
+    <a class="tab" href="index.html"><span class="dot"></span>home.tsx</a>
+    <a class="tab active" data-ext="code" href="blog.html"><span class="dot"></span>blog.md</a>
+    <a class="tab" href="about.html"><span class="dot"></span>about.json</a>
+    <a class="tab" href="contact.html"><span class="dot"></span>contact.sh</a>
+  </nav>
+</div>
+
+<header class="wrap" style="padding:50px 28px 0;max-width:760px;">
+  <a href="blog.html" class="eyebrow" style="display:inline-block;margin-bottom:18px;">← back to blog.md</a>
+  <span class="tag code">coding</span>
+  <h1 style="font-size:2.2rem;margin:14px 0 18px;">Why I Stopped Fighting My Type System</h1>
+  <div class="byline">
+    <div class="avatar"></div>
+    <div class="who">Author Name<small>Jun 24, 2026 · 6 min read</small></div>
+  </div>
+</header>
+
+<article class="wrap" style="max-width:760px;padding-top:36px;">
+  <p class="lede">For three years I treated TypeScript like a tollbooth: something standing between me and shipping. Then I started treating it like documentation, and the friction turned into something closer to a safety net.</p>
+
+  <p>The first project I ever shipped with strict mode on took twice as long to get off the ground. Every function needed a signature, every API response needed a shape, and every "quick fix" turned into a fifteen-minute negotiation with the compiler. I remember genuinely wondering if it was worth it.</p>
+
+  <p>The turning point wasn't a single bug caught at compile time, although there were plenty of those. It was going back into a six-month-old file I hadn't touched since, and realizing I didn't need to re-read the whole module to understand what it expected. The types told me. That's the part nobody mentions when they're selling you on type safety: it's not really about catching errors, it's about not having to hold the whole system in your head at once.</p>
+
+  <blockquote>The compiler isn't checking your work. It's remembering your decisions so you don't have to.</blockquote>
+
+  <p>Here's a small example of the shift in how I write functions now — not defensively, but descriptively:</p>
+
+  <pre><code>type FetchResult&lt;T&gt; =
+  | { status: "ok"; data: T }
+  | { status: "error"; message: string };
+
+async function getUser(id: string): Promise&lt;FetchResult&lt;User&gt;&gt; {
+  // the return type *is* the contract —
+  // every caller knows exactly what they're handling
+}</code></pre>
+
+  <p>None of this means types are free. There's a real cost to modeling a domain precisely, and plenty of codebases drown in generics that exist to satisfy the compiler rather than the reader. The skill isn't "use more types," it's knowing which parts of your system actually benefit from being pinned down, and which ones are better left loose.</p>
+
+  <h3>What I'd tell myself three years ago</h3>
+  <p>Stop reaching for <code>any</code> the moment something gets annoying. The annoyance is usually the type system surfacing a decision you were about to make implicitly anyway — better to make it on purpose, in a place where the next person (often future you) can see it.</p>
+
+  <p>I still don't type everything. Scripts I'll throw away in an hour don't need it. But anything that's going to outlive the sprint gets the contract written down, because six months from now I won't remember the shape of the data, and I'd rather the compiler did.</p>
+
+  <hr>
+  <p class="eyebrow">Found this useful? Browse more posts on <a href="blog.html#coding" style="color:var(--amber);">coding</a>, or get in <a href="contact.html" style="color:var(--cyan);">touch</a>.</p>
+</article>
+
+<footer class="wrap">
+  <div class="footer-row">
+    <span>&copy; 2026 COMPILE. — built line by line.</span>
+    <div class="foot-links">
+      <a href="index.html">home</a>
+      <a href="blog.html">blog</a>
+      <a href="about.html">about</a>
+      <a href="contact.html">contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
